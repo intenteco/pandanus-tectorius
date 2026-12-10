@@ -1,0 +1,20 @@
+@prefix eco: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/taxa/pandanus-tectorius> a eco:FloraSpecimen ;
+    dct:title "Pandanus tectorius (Coastal pandanus)" ;
+    dwc:scientificName "Pandanus tectorius" ;
+    dwc:vernacularName "Coastal pandanus" ;
+    dwc:order "Pandanales" ;
+    dwc:family "Pandanaceae" ;
+    eco:architecture "pandanus" ;
+    eco:adultHeightM "8.0"^^xsd:decimal ;
+    eco:adultMassKg "380.0"^^xsd:decimal ;
+    eco:groundContact "root_collar_y_0" ;
+    eco:nonViolent true ;
+    eco:hasSocket <https://ecopunk.org/entity/taxa/pandanus-tectorius#socket_root_collar> ;
+    eco:hasSocket <https://ecopunk.org/entity/taxa/pandanus-tectorius#socket_perch> ;
+    eco:hasSocket <https://ecopunk.org/entity/taxa/pandanus-tectorius#socket_fruit> ;
+    eco:hasSocket <https://ecopunk.org/entity/taxa/pandanus-tectorius#socket_prop> .

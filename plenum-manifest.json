@@ -1,0 +1,260 @@
+{
+  "schema_version": "yaml-ld-q42/v2",
+  "asset_schema": "hmc-asset-schema/v2",
+  "@id": "https://ecopunk.org/entity/taxa/pandanus-tectorius",
+  "slug": "pandanus-tectorius",
+  "title": "Pandanus tectorius (Coastal pandanus)",
+  "source_repo": "eco-intent",
+  "asset_class": "flora",
+  "spatial_topology": {
+    "coordinate_frame": {
+      "up": "+Y",
+      "forward": "+Z",
+      "units": "m",
+      "pivot_convention": "base_centered_ground_contact"
+    },
+    "aabb_min_m": [
+      -5.99094,
+      0.0,
+      -6.69611
+    ],
+    "aabb_max_m": [
+      6.68868,
+      8.0,
+      6.59496
+    ],
+    "bounding_sphere_m": 7.97464,
+    "streaming": {
+      "priority_weight": 0.7,
+      "hlod_mergeable": false
+    },
+    "render_profiles": {
+      "holo": {
+        "entry": "dist/pandanus-tectorius-pbr.10d",
+        "section": "HOLO:0x0306",
+        "harmonic_order_max": 12
+      },
+      "lod0": {
+        "entry": "dist/lods/lod0.10d",
+        "screen_px_min": 160
+      },
+      "lod1": {
+        "entry": "dist/lods/lod1.10d",
+        "screen_px_min": 64
+      },
+      "lod2": {
+        "entry": "dist/lods/lod2.10d",
+        "screen_px_min": 24
+      },
+      "impostor": {
+        "entry": "dist/lods/pandanus-tectorius.impo",
+        "oct_grid": [
+          8,
+          8
+        ],
+        "screen_px_min": 4
+      }
+    },
+    "collision_hulls": {
+      "simple": [
+        {
+          "shape": "capsule",
+          "radius_m": 0.35,
+          "half_height_m": 0.55
+        }
+      ],
+      "complex": {
+        "entry": "dist/lods/lod1.10d",
+        "purpose": [
+          "foot_trace",
+          "decal_projection"
+        ]
+      }
+    },
+    "visibility_proxies": {
+      "occlusion_blocker": null,
+      "not_applicable_reason": "Non-occluder asset_class=flora",
+      "shadow_proxy": "dist/lods/lod2.10d",
+      "sdf_gi_volume": {
+        "entry": "dist/pandanus-tectorius-pbr.10d",
+        "section": "HOLO:0x0306"
+      }
+    }
+  },
+  "physics_matter": {
+    "dynamics": {
+      "body_type": "kinematic_articulated",
+      "mass_kg": 380.0,
+      "friction_static": 0.75,
+      "friction_dynamic": 0.58,
+      "restitution": 0.05
+    },
+    "surface_materials": [
+      {
+        "tag": "ecopunk:Mat_flora",
+        "traction": 0.7
+      }
+    ],
+    "fracture_destructibility": {
+      "destructible": false,
+      "not_applicable_reason": "Non-violent commons preservation invariant"
+    },
+    "thermodynamics_weathering": {
+      "thermal_emission_c": 22.0,
+      "ignition_temp_c": null,
+      "wetness_porosity": 0.35,
+      "accumulation_up_mask": true
+    }
+  },
+  "kinematics_animation": {
+    "rig": {
+      "section": "SKL2",
+      "joint_count": 26,
+      "root_joint_index": 0
+    },
+    "ik_targets": [
+      {
+        "id": "ik_ground_contact",
+        "mode": "terrain_plant"
+      }
+    ],
+    "secondary_motion": {
+      "spring_chains": [
+        "crown",
+        "frond"
+      ],
+      "wind_hierarchy_vcol": "sway",
+      "sway_hz": 0.7
+    },
+    "state_graph": {
+      "default_clip": "calm_breeze_foliar_sway",
+      "clips": {
+        "calm_breeze_foliar_sway": {
+          "duration_s": 1.6,
+          "looping": true,
+          "stride_m": 0.0
+        },
+        "trade_wind_crown_bend": {
+          "duration_s": 1.6,
+          "looping": true,
+          "stride_m": 0.0
+        },
+        "root_slope_strata_settle": {
+          "duration_s": 1.6,
+          "looping": true,
+          "stride_m": 0.0
+        }
+      }
+    },
+    "not_applicable_reason": null
+  },
+  "interactions_affordances": {
+    "trigger_volumes": [
+      {
+        "id": "trigger_wind_field_gust",
+        "shape": "sphere",
+        "radius_m": 30.0,
+        "kind": "flora_trigger"
+      },
+      {
+        "id": "trigger_seasonal_phenology_bloom",
+        "shape": "sphere",
+        "radius_m": 30.0,
+        "kind": "flora_trigger"
+      },
+      {
+        "id": "trigger_frugivore_perch",
+        "shape": "sphere",
+        "radius_m": 30.0,
+        "kind": "flora_trigger"
+      },
+      {
+        "id": "trigger_tidal_inundation",
+        "shape": "sphere",
+        "radius_m": 30.0,
+        "kind": "flora_trigger"
+      }
+    ],
+    "smart_object_slots": [
+      {
+        "affordance_iri": "ecopunk:RootCollar",
+        "id": "socket_root_collar",
+        "max_concurrent": 1
+      },
+      {
+        "affordance_iri": "ecopunk:FrugivorePerch",
+        "id": "socket_perch",
+        "max_concurrent": 6
+      },
+      {
+        "affordance_iri": "ecopunk:FruitCluster",
+        "id": "socket_fruit",
+        "max_concurrent": 4
+      },
+      {
+        "affordance_iri": "ecopunk:PropOrButtress",
+        "id": "socket_prop",
+        "max_concurrent": 8
+      },
+      {
+        "affordance_iri": "ecopunk:InspectableSpecimen",
+        "id": "socket_inspect",
+        "max_concurrent": 4
+      }
+    ],
+    "state_machine": {
+      "script_abi": "vibe:0.1/actuation-scalar",
+      "controller": "source/actuation.vibe",
+      "trust_principal": "PermissiveCommons"
+    },
+    "navigation_markup": {
+      "navmesh_carve": "dynamic_obstacle",
+      "traversal_cost_multiplier": 1.0
+    },
+    "eont_section": "EONT:SectionType=17"
+  },
+  "sensory_spectral_acoustic": {
+    "surface_optical": {
+      "albedo": "dist/foliage-albedo.png",
+      "normal": "dist/foliage-normal.png",
+      "orm": "dist/foliage-orm.png"
+    },
+    "acoustic_profile": {
+      "cues": [
+        {
+          "id": "cue.frond_rustle",
+          "entry": "dist/pandanus-tectorius-cue.qac",
+          "loudness_db_1m": 62.0
+        }
+      ]
+    },
+    "non_visual_stimuli": {
+      "emf_entry": "dist/pandanus-tectorius-field.emf",
+      "m64_entry": "dist/pandanus-tectorius-substrate.m64"
+    }
+  },
+  "persistence_provenance": {
+    "serialization": {
+      "delta_fields": [
+        "world_pos64",
+        "yaw_rad",
+        "state_id"
+      ],
+      "dirty_bit_mask_bits": 16
+    },
+    "provenance_rights": {
+      "creator": "Timothy Charles Holborn",
+      "license_spdx": "CC-BY-NC-ND-4.0",
+      "human_rights_note": "UDHR Article 27(2) and ICESCR Article 15(1)(c); Permissive Commons"
+    },
+    "historical_epoch_clock": {
+      "valid_from_year": 2013,
+      "valid_to_year": 2026
+    },
+    "inventory_yield": {
+      "stowable": false,
+      "inspection_lore_q42": "dist/taxon.q42"
+    },
+    "root_extent_m": 1.28
+  }
+}

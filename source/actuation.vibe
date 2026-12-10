@@ -1,0 +1,73 @@
+import "vibe:0.1/math" as math;
+requires [capability("capability.invoke")];
+
+// pandanus-tectorius runtime actuation. Hooks: on_spawn, on_tick, on_trigger, on_macro, summarize_observation.
+// Clips: calm_breeze_foliar_sway trade_wind_crown_bend root_slope_strata_settle
+
+pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { return lo; }
+    if x > hi { return hi; }
+    return x;
+}
+
+pure fn on_spawn(terrain_y: f64, epoch_year: f64) {
+    return {
+        entity_iri: "https://ecopunk.org/entity/taxa/pandanus-tectorius",
+        domain: "biosphere",
+        collar_datum_y_m: terrain_y,
+        mechanism_state: "calm_breeze_foliar_sway",
+        architecture: "pandanus",
+        sway_hz: 0.70,
+        epoch_year: clamp(epoch_year, 2013.0, 2026.0),
+        non_violent: true
+    };
+}
+
+pure fn on_tick(wind_ms: f64, time_s: f64, tide_01: f64) {
+    let two_pi = 6.283185307179586;
+    let gust = clamp(wind_ms / 16.0, 0.0, 1.0);
+    let sway = gust * math.sin(two_pi * 0.70 * time_s);
+    return {
+        morph_turgor: clamp(0.65 + 0.2 * math.sin(two_pi * 0.05 * time_s), 0.0, 1.0),
+        clip_calm_breeze_foliar_sway: 1.0 - gust,
+        clip_trade_wind_crown_bend: gust,
+        crown_sway_rad: sway * 0.18,
+        tide_01: clamp(tide_01, 0.0, 1.0)
+    };
+}
+
+pure fn on_trigger(trigger_id: f64, distance_m: f64) {
+    let near_actor = if distance_m < 28.0 { 1.0 } else { 0.0 };
+    return {
+        trigger_id: trigger_id,
+        proximity_wake: near_actor,
+        named_triggers: "trigger_wind_field_gust trigger_seasonal_phenology_bloom trigger_frugivore_perch trigger_tidal_inundation",
+        frugivore_perch: near_actor,
+        non_violent: true
+    };
+}
+
+pure fn on_macro(macro_id: f64, season_01: f64) {
+    return {
+        macro_id: macro_id,
+        season_01: clamp(season_01, 0.0, 1.0),
+        morph_seasonal_flush_fruit: clamp(season_01, 0.0, 1.0),
+        phenology_bloom: season_01
+    };
+}
+
+pure fn summarize_observation(lai_01: f64, visitors: f64) {
+    return {
+        entity_iri: "https://ecopunk.org/entity/taxa/pandanus-tectorius",
+        asset_class: "flora",
+        load_01: clamp(lai_01, 0.0, 1.0),
+        visitor_count: visitors,
+        summary: "pandanus-tectorius pandanus collar at y=0; triggers trigger_wind_field_gust trigger_seasonal_phenology_bloom trigger_frugivore_perch trigger_tidal_inundation"
+    };
+}
+
+let sample_spawn = on_spawn(0.0, 2024.0);
+let sample_tick = on_tick(3.0, 1.2, 0.4);
+let sample_trigger = on_trigger(1.0, 12.0);
+let sample_macro = on_macro(1.0, 0.55);
+let sample_summary = summarize_observation(0.7, 1.0);
