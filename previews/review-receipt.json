@@ -61,7 +61,7 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 1010048,
-    "path": "\\\\?\\C:\\github\\eco-intent\\pandanus-tectorius\\dist\\pandanus-tectorius.10d",
+    "path": "\\/?/<workspace>/eco-intent/pandanus-tectorius/dist/pandanus-tectorius.10d",
     "sha256": "c88c603801f8facb093be4ef5b195fa77b553b32e4c94c71b4b19e0a343465df"
   },
   "textures": {

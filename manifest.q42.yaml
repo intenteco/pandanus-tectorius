@@ -1,5 +1,5 @@
 schema: "yaml-ld-q42/v2"
-"@id": "https://ecopunk.org/entity/taxa/pandanus-tectorius"
+"@id": "https://ns.civics.au/ecopunk/entity/taxa/pandanus-tectorius"
 "@type": "HypermediaAssetManifest"
 name: "pandanus-tectorius"
 slug: "pandanus-tectorius"
@@ -36,3 +36,18 @@ maturity_tier: "M0"
 provenance:
   was_derived_from: "urn:sha256:aeef8b8198a3c4a02ea881e30917f1f424a69deae58b9c6e5a53045f73093b39"
   pre_upgrade_sha256: "aeef8b8198a3c4a02ea881e30917f1f424a69deae58b9c6e5a53045f73093b39"
+
+spatial_boundaries:
+  aabb_min_m: [-5.9601, -0.0035, -6.6649]
+  aabb_max_m: [6.6573, 8.0236, 6.5657]
+  coordinate_frame: "right_handed_y_up_meters"
+
+multi_scale_layers:
+  - "L0Continuum"
+  - "L1RigidArticulatedPgaXpbd"
+  - "L2SoftBodyFluid"
+  - "L3MolecularChemical"
+  - "L4CellularBiological"
+  - "L5EcologicalGeomorphic"
+  - "L6QuantumPhysics"
+human_review_status: "PENDING_HUMAN_REVIEW"
