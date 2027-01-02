@@ -61,13 +61,13 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 1384896,
-    "path": "\\\\?\\C:\\github\\eco-intent\\pandanus-tectorius\\dist\\pandanus-tectorius-pbr.10d",
+    "path": "pandanus-tectorius/dist/pandanus-tectorius-pbr.10d",
     "sha256": "df6533f44ce9c5df44f67cd4760e6da98af121f3c4df916fda0dfb680ee0b3af"
   },
   "textures": {
     "asset_key": "outputs/pandanus-tectorius-pbr.10d",
     "auto_discovered": true,
-    "hmc_path": "\\\\?\\C:\\github\\eco-intent\\pandanus-tectorius\\dist\\pandanus-tectorius.hmc",
+    "hmc_path": "pandanus-tectorius/dist/pandanus-tectorius.hmc",
     "hmc_sha256": "06969eb047bf1e20e39e45af6d7578462e780032f2c8b2c1796aa663edef5e73",
     "requested": 0,
     "resident": 0
